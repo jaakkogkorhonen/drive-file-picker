@@ -90,6 +90,15 @@ Open `http://localhost:8794`. The page says Valmis when it has loaded the Google
 
 Follow [Test with one file](TEST.md).
 
+## MPL-licensed component
+
+The Terraform configuration uses the hashicorp/google provider, licensed under MPL-2.0. The repository keeps its source available as MPL-2.0 requires in these ways.
+
+- The repository does not distribute the provider. Neither its source nor its binary is copied here. `terraform/.terraform.lock.hcl` only names the version and checksums, and `terraform init` downloads the provider from the Terraform Registry, which HashiCorp publishes. Sections 3.1 and 3.2 of MPL-2.0 bind only whoever distributes the files, so they put no duty on this repository.
+- The provider is used unmodified. There are no changes whose source would have to be published.
+- `NOTICE.md` names the provider, its version and license, and links its source code at <https://github.com/hashicorp/terraform-provider-google>.
+- If the provider binary is ever copied into this repository or shipped with it, its source must be made available under MPL-2.0 and its license text added to a `LICENSES` directory.
+
 ## Publishing approval
 
 Publishing this repository under the MIT license was approved under section 6.1.4 of the Gapps IPR Policy.
