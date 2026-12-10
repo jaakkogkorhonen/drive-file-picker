@@ -143,10 +143,7 @@ The Terraform configuration uses the hashicorp/google provider, licensed under M
 
 ## Publishing approval
 
-Publishing this repository under the MIT license was approved under section 6.1.4 of the Gapps IPR Policy.
-
-- Approved by Jaakko Korhonen on 2026-12-10.
-- Approval in the approver's words: "Hyväksytty näillä puheilla."
+Publishing this repository under the MIT license was approved under section 6.1.4 of the Gapps IPR Policy, approved by Jaakko Korhonen on 2026-12-10.
 
 ## Removing it
 
