@@ -90,6 +90,13 @@ Open `http://localhost:8794`. The page says Valmis when it has loaded the Google
 
 Follow [Test with one file](TEST.md).
 
+## Publishing approval
+
+Publishing this repository under the MIT license was approved under section 6.1.4 of the Gapps IPR Policy.
+
+- Approved by Jaakko Korhonen on 2026-12-10.
+- Approval in the approver's words: "Hyväksytty näillä puheilla."
+
 ## Removing it
 
 Remove the custom connector in Claude. Delete the OAuth client in the console.
