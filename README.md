@@ -1,4 +1,4 @@
-# drive-file-picker
+# Google Workpace Drive File Picker, G.W.D.F.P
 
 A Google Picker page and a Terraform bootstrap for one question. Can Claude reach Google Drive through Google's Drive MCP server with only the `drive.file` scope?
 
