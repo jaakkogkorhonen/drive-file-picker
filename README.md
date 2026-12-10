@@ -46,14 +46,7 @@ A second `terraform plan` should report no changes.
 
 ### 2. OAuth client and consent screen by hand
 
-Google offers no Terraform resource or API for the Google Auth Platform consent screen and standard OAuth clients. Make them in the Cloud console under Google Auth Platform in the same project.
-
-1. Under Branding and Audience, configure the consent screen. An External app in Testing mode needs your account as a test user.
-2. Under Data Access, choose Add or Remove Scopes. Paste `https://www.googleapis.com/auth/drive.file` under Manually add scopes and save. Add no other Drive scope.
-3. Under Clients, create a Web application client.
-   - Authorized JavaScript origins is `http://localhost:8794`.
-   - Authorized redirect URIs is `https://claude.ai/api/mcp/auth_callback`, the callback of Claude custom connectors.
-4. Copy the client id and secret.
+Follow [OAuth client and consent screen](docs/oauth-client.md). Terraform cannot make them.
 
 ### 3. config.js
 
