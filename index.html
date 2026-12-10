@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Drive Picker -testi</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}
+ input{width:100%;padding:8px;font-size:15px;box-sizing:border-box}
+ button{margin-top:12px;padding:8px 16px;font-size:15px}
+ pre{background:#f4f4f4;padding:12px;white-space:pre-wrap}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<h1>Drive Picker -testi</h1>
+<p>Liitä Drive-URL tai tiedoston id. Valinta antaa projektin OAuth-clientille <code>drive.file</code>-oikeuden tiedostoon.</p>
+<input id="src" placeholder="https://docs.google.com/document/d/…/edit">
+<button id="go" disabled>Valitse tiedosto</button>
+<pre id="out">Ladataan…</pre>
+<script>
+const out = document.getElementById('out');
+const log = m => out.textContent = m;
+function fileIdFrom(s){
+  s = (s||'').trim();
+  const m = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+  return m ? m[1] : (/^[a-zA-Z0-9_-]{10,}$/.test(s) ? s : '');
+}
+const params = new URLSearchParams(location.search);
+document.getElementById('src').value = params.get('id') || params.get('url') || '';
+
+if (!window.PICKER_CONFIG) {
+  log('config.js puuttuu. Kopioi config.example.js → config.js ja täytä arvot.');
+} else {
+  const {CLIENT_ID, API_KEY, APP_ID} = window.PICKER_CONFIG;
+  let tokenClient, token, pickerReady=false, gisReady=false;
+  const ready = () => { if (pickerReady && gisReady){ document.getElementById('go').disabled=false; log('Valmis.'); } };
+  window.onGapi = () => gapi.load('picker', () => { pickerReady=true; ready(); });
+  window.onGis = () => {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: r => { if (r.error){ log('OAuth-virhe: '+r.error); return; } token=r.access_token; openPicker(); }
+    });
+    gisReady=true; ready();
+  };
+  function openPicker(){
+    const id = fileIdFrom(document.getElementById('src').value);
+    const view = new google.picker.DocsView(google.picker.ViewId.DOCS).setIncludeFolders(false);
+    if (id) view.setFileIds(id);
+    new google.picker.PickerBuilder()
+      .setAppId(APP_ID)
+      .setOAuthToken(token)
+      .setDeveloperKey(API_KEY)
+      .addView(view)
+      .setCallback(d => {
+        if (d.action === google.picker.Action.PICKED)
+          log('Valittu:\n' + d.docs.map(x => `${x.name}\n  id: ${x.id}\n  ${x.url}`).join('\n'));
+        else if (d.action === google.picker.Action.CANCEL) log('Peruttu.');
+      })
+      .build().setVisible(true);
+  }
+  document.getElementById('go').onclick = () =>
+    token ? openPicker() : tokenClient.requestAccessToken({prompt:''});
+  for (const [src, cb] of [['https://apis.google.com/js/api.js','onGapi'],['https://accounts.google.com/gsi/client','onGis']]) {
+    const s=document.createElement('script'); s.src=src; s.async=true; s.onload=()=>window[cb](); document.head.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>
