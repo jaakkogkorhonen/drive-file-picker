@@ -10,13 +10,16 @@ Open Google Auth Platform in the Google Cloud console at https://console.cloud.g
 2. Under Data Access, choose Add or Remove Scopes. Paste `https://www.googleapis.com/auth/drive.file` under Manually add scopes and save. Add no other Drive scope.
 3. Under Clients, create a Web application client.
    - Authorized JavaScript origins is `http://localhost:8794`.
-   - Authorized redirect URIs is `https://claude.ai/api/mcp/auth_callback`, the callback of Claude custom connectors. If Claude shows another callback URL when you add the connector, use that one.
+   - Authorized redirect URIs holds one URI for each app that connects.
+     - Claude: `https://claude.ai/api/mcp/auth_callback`, per Anthropic's [connector authentication guide](https://claude.com/docs/connectors/building/authentication).
+     - Perplexity: `https://www.perplexity.ai/rest/connections/oauth_callback`, or `https://enterprise.perplexity.ai/rest/connections/oauth_callback` on the Enterprise subdomain, per [Adding Custom Remote Connectors](https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors).
+     - Codex: `http://127.0.0.1:4321/callback`, matching `callback_url` in the README's Codex section.
 4. Copy the client id and secret.
 
 ## Where the values go
 
 - The client id goes into `CLIENT_ID` in `config.js`.
-- The client id and secret go into Advanced settings of the custom connector in Claude, as the README describes.
+- The client id and secret go into each connector, as the README describes for Claude, Perplexity and Codex.
 
 ## Removing it
 

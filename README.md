@@ -78,7 +78,49 @@ terraform -chdir=terraform output -raw project_number
 
 Keep Claude's built-in Google Drive connector off during the test so Claude cannot answer through it.
 
-### 5. Serve the page
+### 5. Custom connector in Perplexity
+
+Source: [Adding Custom Remote Connectors](https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors) in the Perplexity Help Center.
+
+1. For your own account, open Plugins in the sidebar, choose Add custom, then Add MCP connector, then Remote. In an organization, an admin adds it under Organization settings, Connectors, Custom connector, or turns on Allow members to add custom connectors.
+2. The name is `Drive drive.file` and the MCP server URL is `https://drivemcp.googleapis.com/mcp/v1`.
+3. Under Advanced, set Authentication to OAuth and Transport to Streamable HTTP. Enter the client id and secret from step 2.
+4. Tick the acknowledgement, choose Add, then select the connector card to sign in.
+
+Perplexity's form has no scope field. The consent screen's Data Access list limits the token to `drive.file`.
+
+### 6. Custom connector in Codex
+
+Source: [Model Context Protocol](https://developers.openai.com/codex/mcp) and the [sample configuration](https://developers.openai.com/codex/config-sample) in the Codex documentation.
+
+Codex receives the OAuth redirect on a local listener. Fix its port so the redirect URI registered in step 2 stays the same. Add this to `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.drive_file]
+url = "https://drivemcp.googleapis.com/mcp/v1"
+scopes = ["https://www.googleapis.com/auth/drive.file"]
+
+[mcp_servers.drive_file.oauth]
+client_id = "<client id from step 2>"
+callback_url = "http://127.0.0.1:4321/callback"
+callback_port = 4321
+```
+
+Give the secret on the command line, so Codex stores it in `config.toml` as `oauth.client_secret`.
+
+```bash
+codex mcp add drive_file --url https://drivemcp.googleapis.com/mcp/v1 --oauth-client-id "<client id>" --oauth-client-secret "$DRIVE_CLIENT_SECRET"
+```
+
+Then sign in.
+
+```bash
+codex mcp login drive_file
+```
+
+When the authorization server does not advertise issuer support, Codex may append a server-specific id to the callback path. If Google answers with `redirect_uri_mismatch`, register the exact redirect URI shown in the error.
+
+### 7. Serve the page
 
 ```bash
 python3 -m http.server 8794 --bind localhost
