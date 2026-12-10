@@ -23,6 +23,9 @@ The grant belongs to the project. `setAppId` with the project number ties the pi
 - `index.html` is the Picker page. It takes a Drive URL or file id from the input field or from `?id=` or `?url=` in the address. It asks for a `drive.file` token and opens Picker with that file preselected.
 - `config.example.js` is the template for `config.js`, which holds the client id, API key and project number. `config.js` is not committed.
 - `terraform/main.tf` enables the Drive API, Drive MCP API, Picker API and API Keys API. It creates an API key limited to the Picker API and to `http://localhost:8794/*`.
+- `OAUTH_CLIENT.md` tells how to make the OAuth client and consent screen by hand.
+- `TEST.md` is the one-file test and how to read its result.
+- `LICENSE.md` is the MIT license. `CONTRIBUTING.md` is the contribution guide. `NOTICE.md` lists third-party components.
 
 ## Setup
 
