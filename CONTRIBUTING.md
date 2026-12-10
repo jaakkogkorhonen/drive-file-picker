@@ -3,7 +3,7 @@
 This guide applies to everyone who contributes to this repository:
 Gapps employees, contractors, external contributors and AI assistants
 working on their behalf. It follows the
-[Gapps Intellectual Property Rights Policy](https://github.com/Gapps-Oy/license-templates/blob/main/IPR-POLICY.md).
+[Gapps Intellectual Property Rights Policy](https://github.com/Gapps-Oy/license-templates/blob/add-license-templates/IPR-POLICY.md).
 
 ## Ways to contribute
 
@@ -57,7 +57,7 @@ issue or in the pull request description.
    the rules in this guide. Authors cannot approve their own changes.
 
 These steps follow the
-[Gapps software development process](https://github.com/Gapps-Oy/license-templates/blob/main/DEVELOPMENT-PROCESS.md).
+[Gapps software development process](https://github.com/Gapps-Oy/license-templates/blob/add-license-templates/DEVELOPMENT-PROCESS.md).
 
 ## Third-party components
 
@@ -108,7 +108,7 @@ Security Team. Do not discuss it outside Gapps.
 Open question for the policy owner: whether Gapps open repositories accept
 outside contributions, and whether GitHub Terms of Service section D.6 is
 enough or a contributor license agreement is needed. See
-https://github.com/Gapps-Oy/license-templates/blob/main/README.md .
+https://github.com/Gapps-Oy/license-templates/blob/add-license-templates/README.md .
 -->
 
 This repository is licensed under MIT.
