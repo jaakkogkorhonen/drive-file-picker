@@ -1,11 +1,3 @@
-<!--
-Publishing Gapps code under an open license requires Tech Lead approval
-under section 6.1.4 of the Gapps IPR Policy,
-https://github.com/Gapps-Oy/license-templates/blob/main/IPR-POLICY.md .
-Code must not contain customer logic, customer data, credentials or Gapps trade secrets.
-Delete this comment before publishing.
--->
-
 # MIT License
 
 Copyright (c) 2026 Gapps Oy (Business ID 2348291-1)
