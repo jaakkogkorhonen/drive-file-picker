@@ -4,7 +4,7 @@ Google offers no Terraform resource or API for the Google Auth Platform consent 
 
 ## Steps
 
-Open the Cloud console, select the project and go to Google Auth Platform.
+Open Google Auth Platform in the Google Cloud console at https://console.cloud.google.com/auth/overview?project=PROJECT_ID, replacing `PROJECT_ID` with the `project_id` from `terraform/terraform.tfvars`.
 
 1. Under Branding and Audience, configure the consent screen. An External app in Testing mode needs your account as a test user.
 2. Under Data Access, choose Add or Remove Scopes. Paste `https://www.googleapis.com/auth/drive.file` under Manually add scopes and save. Add no other Drive scope.
